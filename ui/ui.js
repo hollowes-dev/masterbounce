@@ -1,4 +1,4 @@
-const NEWS="Nova tela de abertura, no estilo do Master Live.";
+const NEWS="Novo subtítulo na abertura: Stems Organizer & Audio Integration.";
 const $=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const SRC=[['reaper','Reaper','R','#ea580c','#7c3aed','Projeto aberto ou arquivo .rpp'],['protools','Pro Tools','PT','#0ea57a','#1d7fd1','Sessão aberta'],['logic','Logic Pro / Pro X','L','#e0356b','#f59e0b','Projeto aberto ou arquivo'],['folder','Pasta de áudios','WAV','#2f5bd0','#12b0a0','Pistas já exportadas']];
 const TG=['full','send','wav','mp3','pack','skip','mono'],SL=['rate','kbps','bits','naming','by'];

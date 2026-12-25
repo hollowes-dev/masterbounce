@@ -1,7 +1,7 @@
 {
- "version": "2.1.3",
+ "version": "2.1.4",
  "shell": 1,
- "notes": "Nova tela de abertura, no estilo do Master Live.",
- "file": "master-bounce-2.1.3.json.gz",
- "sha256": "73fcfeb2df7d28e3706e31427d6028cbc08759ce8bd203b05f8522fa1db7919c"
+ "notes": "Novo subtítulo na abertura: Stems Organizer & Audio Integration.",
+ "file": "master-bounce-2.1.4.json.gz",
+ "sha256": "15d9876c2ba068c2293b67694426f74c6e466f4cf06df65b3632624af7e07640"
 }
