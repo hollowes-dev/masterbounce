@@ -7,7 +7,7 @@ const {_electron}=require('playwright-core'),path=require('path'),fs=require('fs
   const env={...process.env,MB_REAPER:path.join(__dirname,'REAPER'),MB_AFCONVERT:path.join(__dirname,'afconvert'),MB_OSASCRIPT:'/tmp/fx/osa2',MB_REAPER_INI:'/tmp/fx/reaper.ini',MB_PS:'/Applications/REAPER.app/Contents/MacOS/REAPER',MB_SEC:'20',MB_OPEN:'/bin/true'};
   const app=await _electron.launch({args:['--no-sandbox','--user-data-dir=/tmp/ud',path.join(__dirname,'..')],env,executablePath:require('electron')}),w=await app.firstWindow(),err=[];
   w.on('pageerror',e=>err.push('MB '+e.message));w.on('console',m=>m.type()==='error'&&err.push('MB '+m.text()));
-  await w.evaluate(async()=>{await mb.call('cfg',{dest:'/tmp/fx/ui'})});await w.reload();
+  await w.evaluate(async()=>{await mb.call('cfg',{dest:'/tmp/fx/ui'})});await w.reload();await w.evaluate(()=>document.getElementById('splash').click());await w.waitForTimeout(900);
   await w.waitForFunction(()=>window.document.querySelectorAll('.gh').length>0,null,{timeout:15000});console.log('AUTO:',await w.textContent('#say'));
   await w.click('#newGrp');await w.fill('#grpName','Coral');await w.click('#grpForm .save');await w.selectOption('[aria-label="Grupo de Teclado"]','c:Coral');await w.click('[aria-label="Incluir Baixo"]');
   await w.waitForTimeout(300);await w.screenshot({path:'/tmp/s1.png'});

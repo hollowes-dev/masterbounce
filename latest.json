@@ -1,7 +1,7 @@
 {
- "version": "2.1.2",
+ "version": "2.1.3",
  "shell": 1,
- "notes": "Os cartões mostram o ícone de cada DAW instalada no seu Mac.",
- "file": "master-bounce-2.1.2.json.gz",
- "sha256": "8dbae1f2573b5cd52268381a89e1aeb042d2f30beb073028fbc89eb7db85025c"
+ "notes": "Nova tela de abertura, no estilo do Master Live.",
+ "file": "master-bounce-2.1.3.json.gz",
+ "sha256": "73fcfeb2df7d28e3706e31427d6028cbc08759ce8bd203b05f8522fa1db7919c"
 }
