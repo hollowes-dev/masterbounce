@@ -114,4 +114,9 @@ async function session(){
     return(await keep.call('GetSessionName',null,3000)).session_name||null}
   catch(e){if(e.pt&&keep)return null;if(keep){keep.close();keep=null}return null}
 }
-module.exports={session,openSession,closeSession,inspect,bounce,status,secs,kind,C};
+async function find(){
+  const os=require('os'),{execFile}=require('child_process'),dirs=process.env.MB_APPS?[process.env.MB_APPS]:['/Applications',path.join(os.homedir(),'Applications')];
+  for(const d of dirs)try{const f=fs.readdirSync(d).find(x=>/^Pro Tools( (Intro|Artist|Studio|Ultimate|Developer).*)?\.app$/i.test(x));if(f)return path.join(d,f)}catch(e){}
+  if(process.env.MB_APPS)return'';return new Promise(r=>execFile('/usr/bin/mdfind',["kMDItemCFBundleIdentifier == 'com.avid.ProTools'"],{timeout:8000},(e,o)=>r(e?'':o.trim().split('\n')[0])));
+}
+module.exports={find,session,openSession,closeSession,inspect,bounce,status,secs,kind,C};

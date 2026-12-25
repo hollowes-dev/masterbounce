@@ -75,4 +75,16 @@ async function report(info){ // texto para o usuario enviar quando algo nao for 
   if(p.reaper){await step('Reaper: janelas',()=>js(WINS,'com.cockos.reaper',10000));await step('Reaper: projetos recentes',()=>fs.readFileSync(process.env.MB_REAPER_INI||path.join(os.homedir(),'Library/Application Support/REAPER/reaper.ini'),'utf8').split('\n').filter(x=>/^(lastproject|projecttab|recent\d)/i.test(x)).join('\n'))}
   return L.join('\n')+'\n';
 }
-module.exports={jsx,report,detect,procs,js,WINS,TRACKS,reaperFrom,logicFrom,run};
+// Icone do proprio programa instalado, lido do .app do usuario
+async function icon(appPath){
+  const tmp=path.join(os.tmpdir(),`mb-icon-${process.pid}-${Math.random().toString(36).slice(2)}.png`);
+  try{
+    const res=path.join(appPath,'Contents/Resources');let x=fs.readFileSync(path.join(appPath,'Contents/Info.plist'),'utf8');
+    if(!x.startsWith('<?xml'))x=await run('/usr/bin/plutil',['-convert','xml1','-o','-',path.join(appPath,'Contents/Info.plist')],8000);
+    const n=(x.match(/<key>CFBundleIconFile<\/key>\s*<string>([^<]+)</)||[])[1],all=fs.readdirSync(res).filter(f=>/\.icns$/i.test(f));
+    const f=all.find(f=>n&&f.toLowerCase()===(n.replace(/\.icns$/i,'')+'.icns').toLowerCase())||all.find(f=>/^app/i.test(f));if(!f)return'';
+    await run(process.env.MB_SIPS||'/usr/bin/sips',['-s','format','png','-Z','256',path.join(res,f),'--out',tmp],10000);
+    return'data:image/png;base64,'+fs.readFileSync(tmp).toString('base64');
+  }catch(e){return''}finally{try{fs.unlinkSync(tmp)}catch(e){}}
+}
+module.exports={icon,jsx,report,detect,procs,js,WINS,TRACKS,reaperFrom,logicFrom,run};

@@ -55,3 +55,5 @@ body.busy #mix,body.busy #queue{pointer-events:none;opacity:.6}#opt .tri select{
 #updGo,#newsOk{background:var(--on);color:#07150d;font-weight:600;border-radius:18px;height:34px;padding:0 16px;white-space:nowrap}#updGo:disabled{opacity:.5}
 #news{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:6}#news>div{background:#17181d;border:1px solid var(--line);border-radius:14px;padding:22px 26px;width:min(520px,90vw)}#news h3{margin:0 0 10px;font-size:18px}#news ul{margin:0 0 18px;padding-left:20px;user-select:text;-webkit-user-select:text}#news li{margin-bottom:7px}
 #ver{text-align:left;font-size:12px;padding:4px 0}
+
+.card img{position:relative;z-index:1;height:78%;max-height:88px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 4px 10px #0007)}

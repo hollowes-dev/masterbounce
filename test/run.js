@@ -101,6 +101,11 @@ test('permissoes: separa Automacao de Acessibilidade e acha o .rpp pelo Spotligh
   fs.writeFileSync('/tmp/fx/osaerr',`#!/bin/sh\necho '[{"t":"Canção de Teste.rpp - REAPER v7","d":""}]'\n`,{mode:0o755});fs.writeFileSync('/tmp/fx/mdf','#!/bin/sh\necho "/tmp/fx/Canção de Teste.rpp"\n',{mode:0o755});process.env.MB_MDFIND='/tmp/fx/mdf';process.env.MB_REAPER_INI='/nada';
   assert.equal((await D8.detect(async()=>null)).reaper.file,'/tmp/fx/Canção de Teste.rpp');[process.env.MB_OSASCRIPT,process.env.MB_PS]=old;delete process.env.MB_REAPER_INI;
 });
+test('icones lidos do app instalado',async()=>{
+  const A='/tmp/fx/IcoApps/Pro Tools.app/Contents';fs.mkdirSync(A+'/Resources',{recursive:true});fs.writeFileSync(A+'/Info.plist','<?xml version="1.0"?><plist><dict><key>CFBundleIconFile</key><string>PT Icon</string></dict></plist>');fs.writeFileSync(A+'/Resources/Doc.icns','doc');fs.writeFileSync(A+'/Resources/PT Icon.icns','certo');
+  fs.writeFileSync('/tmp/fx/sips','#!/bin/sh\ncp "$6" "$8"\n',{mode:0o755});process.env.MB_SIPS='/tmp/fx/sips';const old=process.env.MB_APPS;process.env.MB_APPS='/tmp/fx/IcoApps';
+  const p=await E.protools.find();assert.equal(p,'/tmp/fx/IcoApps/Pro Tools.app');assert.equal(Buffer.from((await D8.icon(p)).split(',')[1],'base64').toString(),'certo');assert.equal(await D8.icon('/nada.app'),'');process.env.MB_APPS=old;
+});
 test('reaper: reconhece o projeto aberto',async()=>{
   const ini='[REAPER]\nlastproject=/tmp/fx/Outro.rpp\n[Recent]\nrecent01=/tmp/fx/Canção de Teste.rpp\n';
   assert.deepEqual(D8.reaperFrom([{t:'Canção de Teste.rpp [modified] - REAPER v7.15 - EVALUATION',d:''}],ini),{title:'Canção de Teste',file:'/tmp/fx/Canção de Teste.rpp',dirty:true});

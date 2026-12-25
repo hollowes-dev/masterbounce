@@ -1,4 +1,4 @@
-const NEWS="Atualização dentro do app, como no Master Live: ele avisa, baixa e reinicia.\nTodos os arquivos saem com o mesmo início e o mesmo fim.\nAlém dos grupos, sai a música completa em um arquivo.";
+const NEWS="Os cartões mostram o ícone de cada DAW instalada no seu Mac.";
 const $=i=>document.getElementById(i),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const SRC=[['reaper','Reaper','R','#ea580c','#7c3aed','Projeto aberto ou arquivo .rpp'],['protools','Pro Tools','PT','#0ea57a','#1d7fd1','Sessão aberta'],['logic','Logic Pro / Pro X','L','#e0356b','#f59e0b','Projeto aberto ou arquivo'],['folder','Pasta de áudios','WAV','#2f5bd0','#12b0a0','Pistas já exportadas']];
 const TG=['full','send','wav','mp3','pack','skip','mono'],SL=['rate','kbps','bits','naming','by'];
@@ -178,5 +178,6 @@ async function poll(){
 }
 (async()=>{cfg=(await mb.call('cfg')).ok;for(const k of TG)if(k in cfg)$(k).setAttribute('aria-pressed',cfg[k]);for(const k of SL)if(cfg[k])$(k).value=cfg[k];dest();drawMixes();drawCats();drawMarks();drawTracks();count();
   mb.call('ready');updDraw((await mb.call('updState')).ok||{state:'idle'});if(cfg.seen!==cfg.version){if(cfg.seen||cfg.dest0)news(cfg.version,NEWS);mb.call('cfg',{seen:cfg.version,dest0:1})}
+  mb.call('icons').then(r=>{for(const k in r.ok||{})if(r.ok[k]){const i=mk('img');i.alt='';i.src=r.ok[k];i.onload=()=>$('s_'+k).querySelector('i').replaceChildren(i)}});
   const r=await mb.call('status');if(r.ok){const d=(k,t)=>SRC.find(x=>x[0]===k)[5]=$('s_'+k).querySelector('small').textContent=t;if(!r.ok.reaper)d('reaper','Não encontrado neste Mac');d('logic',r.ok.logic.length?r.ok.logic.join(', '):'Não encontrado neste Mac')}
   for(;;){try{await poll()}catch(e){console.error(e)}await new Promise(r=>setTimeout(r,3000))}})();

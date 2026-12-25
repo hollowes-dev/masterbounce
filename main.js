@@ -1,6 +1,6 @@
-const {app,BrowserWindow,ipcMain,dialog,shell,clipboard,systemPreferences,Menu}=require('electron');
+const {nativeImage,app,BrowserWindow,ipcMain,dialog,shell,clipboard,systemPreferences,Menu}=require('electron');
 const fs=require('fs'),path=require('path'),os=require('os');
-const {run,E}=require('./job');const {detect,procs,report,run:sh}=require('./detect');let box=null;const {UserError,Cancelled}=require('./util');
+const {run,E}=require('./job');const {icon,detect,procs,report,run:sh}=require('./detect');let box=null;const {UserError,Cancelled}=require('./util');
 let win,ses=null,stop=false,fin=false,busy=false,grabDir=null,qLogic=null;
 const cfgFile=()=>path.join(app.getPath('userData'),'config.json');
 const cfg=()=>{try{return JSON.parse(fs.readFileSync(cfgFile(),'utf8'))}catch(e){return{}}};
@@ -46,6 +46,8 @@ const H={
     if(ses.src==='logic'&&ses.later){ax();o.rawBase=app.getPath('music')}
     const note=t=>send('note',t);if(ses.src==='reaper'){const d=(await detect(async()=>null)).reaper;if(d&&d.dirty&&d.file===ses.file)note('O projeto tinha mudanças não salvas no Reaper: o bounce usou a última versão salva.')}
     return run(ses,o,{...dawCb(),deliver:(m,f)=>box.add(m,f),progress:p=>{send('progress',p);win.setProgressBar(p>=1?-1:p)},phase:p=>send('phase',p),track:(id,st,x)=>send('track',{id,st,...x}),note}).finally(()=>{win.setProgressBar(-1);if(ses.src==='logic')win.focus()}).then(async r=>{if(r.sent)r.live=await wake();return r})},
+  async icons(){const rp=await E.reaper.find(),lg=(await E.logic.find())[0],pt=await E.protools.find(),o={};
+    for(const [k,p] of [['reaper',rp&&rp.replace(/\/Contents\/MacOS\/[^/]*$/,'')],['protools',pt],['logic',lg&&lg.path]])if(p)o[k]=await icon(p)||await nativeImage.createThumbnailFromPath(p,{width:256,height:256}).then(i=>i.isEmpty()?'':i.toDataURL(),()=>'');return o},
   async detect(){const d=await detect(E.protools.session);d.trusted=process.platform!=='darwin'||systemPreferences.isTrustedAccessibilityClient(false);return d},
   // a permissao fica presa a versao antiga do app: apaga o registro e pede de novo
   async updState(){return global.MB.upd.state},async updCheck(){return global.MB.upd.check()},async updGet(){return global.MB.upd.download()},

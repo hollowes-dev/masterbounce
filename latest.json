@@ -1,7 +1,7 @@
 {
- "version": "2.1.1",
+ "version": "2.1.2",
  "shell": 1,
- "notes": "Atualização dentro do app, como no Master Live: ele avisa, baixa e reinicia.\nTodos os arquivos saem com o mesmo início e o mesmo fim.\nAlém dos grupos, sai a música completa em um arquivo.",
- "file": "master-bounce-2.1.1.json.gz",
- "sha256": "b8fcc61c412579201b990726d13beb0c6287380bd626948287a4629d60dfb466"
+ "notes": "Os cartões mostram o ícone de cada DAW instalada no seu Mac.",
+ "file": "master-bounce-2.1.2.json.gz",
+ "sha256": "8dbae1f2573b5cd52268381a89e1aeb042d2f30beb073028fbc89eb7db85025c"
 }
