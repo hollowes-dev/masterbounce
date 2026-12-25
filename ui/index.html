@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Master Bounce</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css"></head><body>
+<header id="top">
+  <svg class="logo" viewBox="100 100 824 824" aria-hidden="true"><rect x="100" y="100" width="824" height="824" rx="186" fill="#17181d"/><g fill="none" stroke="#35d07f" stroke-width="58" stroke-linecap="round"><path d="M300 330H470M300 450H560M300 570H640M300 690H724"/></g><g fill="#fff"><circle cx="570" cy="330" r="36"/><circle cx="660" cy="450" r="36"/><circle cx="740" cy="570" r="36"/></g></svg>
+  <div class="stat"><b id="sBpm">--</b><small id="sSig">--</small></div>
+  <div class="stat"><b id="sCount">0</b><small id="sOf">pistas</small></div>
+  <div id="say" role="status" aria-live="polite">Procurando uma sessão aberta no Logic, no Reaper ou no Pro Tools…</div>
+  <button id="diag" class="txt" title="Grava na Mesa um texto com o que o app consegue ver do Logic e do Reaper">Diagnóstico</button>
+  <button id="queue" class="txt">Fila de projetos</button>
+  <button id="ghost" class="txt" hidden></button>
+  <button id="go" disabled><span id="goT">Fazer bounce</span></button>
+  <i id="bar"></i>
+</header>
+<aside id="src" aria-label="Origem"><h2>Origem</h2></aside>
+<main>
+  <section id="secs"><div class="head"><h2>Partes</h2><button class="txt" id="addM">Adicionar parte</button></div><div id="marks"></div></section>
+  <section id="mix"><div class="head"><h2>Mixes</h2><button class="txt" id="newMix">Criar mix</button></div><div id="chips"></div><form id="mixForm" hidden><input id="mixName" maxlength="60" placeholder="Nome da mix" aria-label="Nome da mix"><div id="mixCats"></div><button type="button" class="txt" id="mixSel" aria-pressed="false">Só as pistas marcadas agora</button><button class="save">Salvar</button><button type="button" class="txt" id="mixNo">Fechar</button></form></section>
+  <section id="trk"><div class="head"><h2>Pistas da sessão</h2><form id="grpForm" hidden><input id="grpName" maxlength="40" placeholder="Nome do grupo" aria-label="Nome do grupo"><button class="save">Criar</button></form><button class="txt" id="newGrp">Novo grupo</button><button class="txt" id="all">Marcar todas</button><button class="txt" id="none">Desmarcar</button></div><div id="list"></div></section>
+</main>
+<aside id="opt" aria-label="Saída">
+  <h2>Música</h2>
+  <label>Título<input id="title"></label><label>Artista<input id="artist"></label>
+  <div class="tri"><label>Tom<input id="key" maxlength="4"></label><label>BPM<input id="bpm" inputmode="decimal"></label><label>Compasso<select id="sig"></select></label></div>
+  <h2>Entregar</h2>
+  <label>Exportar<select id="by"><option value="group">Um arquivo por grupo</option><option value="track">Um arquivo por pista</option></select></label>
+  <button class="tg" id="full" aria-pressed="true"><b>Música completa também</b></button>
+  <button class="tg" id="send" aria-pressed="true"><b>Enviar ao Master Live</b></button>
+  <button class="tg" id="wav" aria-pressed="true"><b>WAV</b></button>
+  <button class="tg" id="mp3" aria-pressed="false"><b>MP3</b></button>
+  <button class="tg" id="pack" aria-pressed="false"><b>Pacote ZIP</b></button>
+  <div class="tri"><label>WAV<select id="bits"><option value="24">24 bit</option><option value="16">16 bit</option></select></label><label>Taxa<select id="rate"><option value="0">Projeto</option><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option><option value="88200">88.2 kHz</option><option value="96000">96 kHz</option></select></label><label>MP3<select id="kbps"><option>320</option><option>256</option><option>192</option></select></label></div>
+  <label>Nome dos arquivos<select id="naming"><option value="p">Pista</option><option value="np">01 Pista</option><option value="mp">Música - Pista</option><option value="mpb">Música - Pista - BPM</option></select></label>
+  <div id="srcOpt"></div>
+  <button class="tg" id="mono" title="Grava em mono a pista estéreo que tem os dois lados iguais" aria-pressed="false"><b>Mono automático</b></button>
+  <button class="tg" id="skip" aria-pressed="true"><b>Descartar pistas mudas</b></button>
+  <h2>Pasta</h2><button id="dest"></button>
+  <button class="txt" id="ver" title="Procurar atualização"></button>
+</aside>
+<div id="upd" hidden role="status"><b id="updT"></b><button class="txt" id="updN">O que muda</button><button id="updGo">Baixar e instalar</button><button class="txt" id="updX">Depois</button></div>
+<div id="news" hidden><div role="dialog" aria-modal="true" aria-labelledby="newsT"><h3 id="newsT"></h3><ul id="newsL"></ul><button id="newsOk">Entendi</button></div></div>
+<script src="cats.js"></script><script src="ui.js"></script></body></html>

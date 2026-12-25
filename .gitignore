@@ -1,0 +1,4 @@
+node_modules
+test/afconvert
+test/osascript
+.DS_Store

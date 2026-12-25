@@ -1,0 +1,7 @@
+{
+ "version": "2.1.1",
+ "shell": 1,
+ "notes": "Atualização dentro do app, como no Master Live: ele avisa, baixa e reinicia.\nTodos os arquivos saem com o mesmo início e o mesmo fim.\nAlém dos grupos, sai a música completa em um arquivo.",
+ "file": "master-bounce-2.1.1.json.gz",
+ "sha256": "b8fcc61c412579201b990726d13beb0c6287380bd626948287a4629d60dfb466"
+}
